@@ -82,7 +82,7 @@ export const projects = [
   },
   {
     slug: 'thc-iap',
-    name: 'THC IAP: Internal Audit Portal',
+    name: 'THC IAP Internal Audit Portal',
     client: 'The Helicopter Company',
     clientUrl: 'https://www.helicopter.com.sa/',
     domain: 'Internal Audit & Compliance',
@@ -97,7 +97,7 @@ export const projects = [
       { value: '~35%', label: 'Less manual regression time' },
       { value: '6', label: 'Permission gaps closed' },
     ],
-    stack: ['Pytest', 'GCP', 'OWASP ZAP', 'PostgreSQL', 'Bitbucket Pipelines'],
+    stack: ['Pytest', 'GCP', 'OWASP ZAP', 'PostgreSQL', 'SonarQube'],
     sections: {
       overview:
         'THC IAP is a role-based internal audit workflow platform built for The Helicopter Company, Saudi Arabia’s premier commercial helicopter operator. The engagement covered manual coverage of every audit role, a ground-up automated API regression suite, and a formal access-control and security validation effort.',
@@ -115,13 +115,13 @@ export const projects = [
       ],
       automation: [
         'Built an automated API test suite in Pytest from scratch covering 80+ endpoints.',
-        'Integrated the suite with Bitbucket Pipelines so regression runs on the delivery pipeline rather than a local machine.',
+        'Used SonarQube to keep static analysis and code-quality gates running over the codebase alongside the regression suite.',
         'Wired credential handling through GCP Secret Manager instead of committed configuration.',
       ],
       architecture: [
         'Python/Pytest suite structured around reusable request helpers and role-scoped fixtures, so a single test body can be exercised as any of the five audit roles.',
-        'Environment and credential resolution handled through GCP Secret Manager, keeping secrets out of the repository and consistent between local and pipeline runs.',
-        'Pipeline execution via Bitbucket Pipelines, with the service deployed on GCP Cloud Run.',
+        'Environment and credential resolution handled through GCP Secret Manager, keeping secrets out of the repository and consistent across runs.',
+        'Code quality tracked in SonarQube, with the service deployed on GCP Cloud Run.',
       ],
       api: [
         'Coverage across 80+ endpoints spanning the audit lifecycle and role-based data access.',
@@ -133,7 +133,7 @@ export const projects = [
         'Ran OWASP ZAP passive security scans against the application.',
         'Closed 6 permission gaps and documented all findings in a formal report delivered to the client.',
       ],
-      tools: ['Pytest', 'DBeaver', 'PostgreSQL', 'GCP (Cloud Run, Secret Manager)', 'OWASP ZAP', 'Postman', 'Swagger', 'Jira', 'Zephyr', 'Bitbucket'],
+      tools: ['Pytest', 'DBeaver', 'PostgreSQL', 'GCP (Cloud Run, Secret Manager)', 'OWASP ZAP', 'Postman', 'Swagger', 'SonarQube', 'Jira', 'Zephyr'],
       results: [
         'Cut manual regression time by roughly 35% with the automated API suite.',
         'Closed 6 RBAC permission gaps before release.',

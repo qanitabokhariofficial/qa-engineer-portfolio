@@ -139,10 +139,10 @@ export const experience = [
       'Directed testing for P21-Savoya, a ground transportation platform connecting clients, vendors, chauffeurs and passengers; wrote and executed 120+ UAT test cases across the Security, User Management, Company, Passenger and TC modules.',
       'Reduced release-blocking defects by 30% through structured release-readiness reviews and release notes supporting reservation-management and trip-execution workflows.',
       'Designed and carried out manual test cases across five role-based user flows (Admin, Auditor, Auditee, HOD, Observer) for THC IAP, a role-based internal audit workflow platform.',
-      'Built an automated API test suite using Pytest covering 80+ endpoints, integrated with GCP Secret Manager and Bitbucket Pipelines, cutting manual regression time by roughly 35%.',
+      'Built an automated API test suite using Pytest covering 80+ endpoints, integrated with GCP Secret Manager and backed by SonarQube code-quality analysis, cutting manual regression time by roughly 35%.',
       'Led a Role-Based Access Control security validation audit and OWASP ZAP passive security scans, closing 6 permission gaps and documenting findings in a formal report.',
     ],
-    tools: ['JIRA', 'TestRail', 'Postman', 'Pytest', 'DBeaver', 'PostgreSQL', 'GCP', 'OWASP ZAP', 'Swagger', 'Zephyr', 'Bitbucket'],
+    tools: ['JIRA', 'TestRail', 'Postman', 'Pytest', 'DBeaver', 'PostgreSQL', 'GCP', 'OWASP ZAP', 'Swagger', 'SonarQube', 'Zephyr'],
     projects: ['savoya', 'thc-iap'],
   },
   {
@@ -231,7 +231,7 @@ export const skillGroups = [
   },
   {
     title: 'Manual & Mobile Testing',
-    items: ['Appium', 'WebdriverIO', 'Android Studio', 'Chucker (Android)', 'Charles', 'Proxyman', 'Simulator', 'Emulator', 'SOFY', 'Maestro'],
+    items: ['Appium', 'WebdriverIO', 'Android Studio', 'Xcode', 'Chucker (Android)', 'Charles', 'Proxyman', 'Simulator', 'Emulator', 'SOFY', 'Maestro'],
   },
   {
     title: 'Cloud & Databases',
@@ -247,7 +247,7 @@ export const skillGroups = [
   },
   {
     title: 'Performance & Security',
-    items: ['K6', 'OWASP ZAP', 'RBAC Validation'],
+    items: ['K6', 'OWASP ZAP', 'SonarQube', 'RBAC Validation', 'Static Code Analysis'],
   },
   {
     title: 'Languages & Markup',
@@ -271,6 +271,10 @@ export const skillGroups = [
 export const toolkit = [
   { name: 'Playwright', mark: 'PW' },
   { name: 'Selenium', mark: 'Se' },
+  { name: 'WebdriverIO', mark: 'WD' },
+  { name: 'Appium', mark: 'Ap' },
+  { name: 'Mocha', mark: 'Mo' },
+  { name: 'WireMock', mark: 'WM' },
   { name: 'Cypress', mark: 'Cy' },
   { name: 'Pytest', mark: 'Py' },
   { name: 'TypeScript', mark: 'TS' },
@@ -282,6 +286,7 @@ export const toolkit = [
   { name: 'OWASP ZAP', mark: 'ZP' },
   { name: 'GCP', mark: 'GC' },
   { name: 'Bitbucket', mark: 'Bb' },
+  { name: 'SonarQube', mark: 'Sq' },
   { name: 'GitHub Actions', mark: 'GH' },
   { name: 'Jira', mark: 'Ji' },
   { name: 'TestRail', mark: 'TR' },
@@ -292,6 +297,7 @@ export const toolkit = [
   { name: 'SOFY', mark: 'So' },
   { name: 'Maestro', mark: 'Ma' },
   { name: 'Android Studio', mark: 'As' },
+  { name: 'Xcode', mark: 'Xc' },
   { name: 'BrowserStack', mark: 'BS' },
 ]
 
@@ -323,4 +329,7 @@ export const achievements = [
   },
 ]
 
-export const languages = [{ name: 'English', level: 'Proficient' }]
+export const languages = [
+  { name: 'English', level: 'Proficient' },
+  { name: 'Urdu', level: 'Native' },
+]

@@ -40,11 +40,6 @@ export default function Projects() {
               className="chip"
               aria-pressed={filter === item.id}
               onClick={() => setFilter(item.id)}
-              style={
-                filter === item.id
-                  ? { background: 'var(--ink)', color: 'var(--paper)', borderColor: 'var(--ink)' }
-                  : undefined
-              }
             >
               {item.label}
             </button>

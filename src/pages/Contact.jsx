@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { profile } from '../data/profile'
 import PageHead from '../components/PageHead'
 import Reveal from '../components/Reveal'
+import Select from '../components/Select'
 import { ArrowRight, GitHub, LinkedIn, Mail, Phone, Pin, Upwork } from '../components/Icons'
 
 const channels = [
@@ -24,15 +25,37 @@ const topics = [
 
 const emptyForm = { name: '', email: '', topic: topics[0], message: '' }
 
+// Web3Forms delivers the submission straight to the inbox tied to this key.
+// The key is a public client-side identifier by design; it can be rotated from
+// the Web3Forms dashboard if it ever gets abused.
+const WEB3FORMS_KEY = 'e6316002-e53c-4b1f-86ba-48c79571c19d'
+const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit'
+
 export default function Contact() {
   const [form, setForm] = useState(emptyForm)
   const [errors, setErrors] = useState({})
-  const [sent, setSent] = useState(false)
+  // idle | sending | sent | error
+  const [status, setStatus] = useState('idle')
+  const [leaving, setLeaving] = useState(false)
+
+  // Clear the confirmation on its own: fade it at 2.6s, remove it at 3s.
+  useEffect(() => {
+    if (status !== 'sent') return undefined
+    const fade = setTimeout(() => setLeaving(true), 2600)
+    const clear = setTimeout(() => {
+      setStatus('idle')
+      setLeaving(false)
+    }, 3000)
+    return () => {
+      clearTimeout(fade)
+      clearTimeout(clear)
+    }
+  }, [status])
 
   const update = (field) => (event) => {
     setForm((prev) => ({ ...prev, [field]: event.target.value }))
     setErrors((prev) => ({ ...prev, [field]: undefined }))
-    setSent(false)
+    setStatus('idle')
   }
 
   const validate = () => {
@@ -46,7 +69,7 @@ export default function Contact() {
     return next
   }
 
-  const submit = (event) => {
+  const submit = async (event) => {
     event.preventDefault()
     const found = validate()
     setErrors(found)
@@ -55,13 +78,33 @@ export default function Contact() {
       first?.focus()
       return
     }
-    // Frontend-only: compose the message and hand it to the visitor's mail client.
-    const subject = `${form.topic}: enquiry from ${form.name.trim()}`
-    const body = `${form.message.trim()}\n\n--\n${form.name.trim()}\n${form.email.trim()}`
-    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(
-      subject,
-    )}&body=${encodeURIComponent(body)}`
-    setSent(true)
+
+    setLeaving(false)
+    setStatus('sending')
+    try {
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: `${form.topic}: enquiry from ${form.name.trim()}`,
+          from_name: 'Portfolio enquiry',
+          name: form.name.trim(),
+          email: form.email.trim(),
+          topic: form.topic,
+          message: form.message.trim(),
+          // Honeypot: bots fill hidden fields, real visitors leave it empty.
+          botcheck: '',
+        }),
+      })
+      const result = await response.json().catch(() => ({}))
+      if (!response.ok || result.success === false) throw new Error(result.message || 'Send failed')
+      setForm(emptyForm)
+      setErrors({})
+      setStatus('sent')
+    } catch {
+      setStatus('error')
+    }
   }
 
   return (
@@ -120,8 +163,8 @@ export default function Contact() {
                   Send an enquiry
                 </h2>
                 <p className="form__note">
-                  This form opens your own email client with the message ready to send. Nothing is
-                  stored or sent through a third-party service.
+                  Send this straight to my inbox. I read everything and reply to every genuine
+                  enquiry, usually within a day.
                 </p>
               </div>
 
@@ -192,14 +235,26 @@ export default function Contact() {
                 )}
               </div>
 
-              <button type="submit" className="btn btn--primary" style={{ justifySelf: 'start' }}>
-                Open in my email app <ArrowRight />
+              <button
+                type="submit"
+                className="btn btn--primary"
+                style={{ justifySelf: 'start' }}
+                disabled={status === 'sending'}
+              >
+                {status === 'sending' ? 'Sending…' : 'Send message'}
+                {status === 'sending' ? null : <ArrowRight />}
               </button>
 
-              {sent && (
-                <p className="form__status" role="status">
-                  Your email app should be opening with the message ready. If nothing happened,
-                  write to{' '}
+              {status === 'sent' && (
+                <p className={`form__status ${leaving ? 'is-leaving' : ''}`} role="status">
+                  Thank you, your message is on its way. I’ll reply to the address you gave, usually
+                  within a day.
+                </p>
+              )}
+
+              {status === 'error' && (
+                <p className="form__status form__status--error" role="alert">
+                  Something went wrong sending that. Please try again, or write to{' '}
                   <a href={`mailto:${profile.email}`} style={{ textDecoration: 'underline' }}>
                     {profile.email}
                   </a>{' '}

@@ -5,48 +5,9 @@ import Reveal from '../components/Reveal'
 import SectionHead from '../components/SectionHead'
 import ProjectCard from '../components/ProjectCard'
 import CTA from '../components/CTA'
-import { ArrowRight, Check, Pin } from '../components/Icons'
+import { ArrowRight, Pin } from '../components/Icons'
+import ToolOrbit from '../components/ToolOrbit'
 import portrait from '../assets/portrait.png'
-
-const runLines = [
-  { name: 'rbac › auditor cannot edit admin records', ms: '412 ms' },
-  { name: 'payments › bill payment, happy path', ms: '1.2 s' },
-  { name: 'api › 80 endpoints, contract check', ms: '3.8 s' },
-  { name: 'booking › reservation to trip execution', ms: '2.1 s' },
-  { name: 'regression › p0 suite, ios + android', ms: '6.4 s' },
-]
-
-function RunCard() {
-  return (
-    <div className="runcard" aria-hidden="true">
-      <div className="runcard__bar">
-        <span className="runcard__dots">
-          <i />
-          <i />
-          <i />
-        </span>
-        <span className="runcard__title">release-regression.spec</span>
-      </div>
-      <div className="runcard__body">
-        {runLines.map((line, i) => (
-          <div className="runline" key={line.name} style={{ animationDelay: `${600 + i * 180}ms` }}>
-            <span className="runline__tick">
-              <Check width="10" height="10" />
-            </span>
-            <span className="runline__name">{line.name}</span>
-            <span className="runline__ms">{line.ms}</span>
-          </div>
-        ))}
-        <div className="runcard__foot">
-          <span>
-            <span className="runcard__pass">5 passed</span> · 0 failed
-          </span>
-          <span>14.0 s</span>
-        </div>
-      </div>
-    </div>
-  )
-}
 
 export default function Home() {
   const featured = projects.filter((project) => project.featured).slice(0, 4)
@@ -97,7 +58,7 @@ export default function Home() {
             </Reveal>
           </div>
 
-          <RunCard />
+          <ToolOrbit />
         </div>
       </section>
 

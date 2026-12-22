@@ -3,6 +3,7 @@ import PageHead from '../components/PageHead'
 import SectionHead from '../components/SectionHead'
 import Reveal from '../components/Reveal'
 import CTA from '../components/CTA'
+import ToolTile from '../components/ToolTile'
 
 export default function Skills() {
   return (
@@ -19,10 +20,7 @@ export default function Skills() {
           <SectionHead eyebrow="Toolkit" title="Tools in regular use" />
           <Reveal className="toolkit">
             {toolkit.map((tool) => (
-              <div className="tool-tile" key={tool.name} title={tool.name}>
-                <b>{tool.mark}</b>
-                <span>{tool.name}</span>
-              </div>
+              <ToolTile key={tool.name} name={tool.name} mark={tool.mark} />
             ))}
           </Reveal>
         </div>
