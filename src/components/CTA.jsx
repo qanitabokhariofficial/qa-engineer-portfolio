@@ -12,6 +12,7 @@ export default function CTA({
     <section className="section section--tight">
       <div className="shell">
         <Reveal className="cta">
+          <div className="cta__aurora" aria-hidden="true" />
           <h2>{title}</h2>
           <p>{body}</p>
           <div className="cta__actions">

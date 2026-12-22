@@ -8,7 +8,7 @@ export default function Skills() {
   return (
     <>
       <PageHead
-        index="05 — Skills"
+        index="05 / Skills"
         eyebrow="Skills & technologies"
         title="The stack behind the work."
         lede="Automation frameworks, API and performance tooling, cloud and database testing, and the test-management and CI/CD systems that hold it all together."
@@ -33,7 +33,7 @@ export default function Skills() {
           <SectionHead
             eyebrow="By discipline"
             title="Capabilities, grouped"
-            lede="No percentage bars — just what I use, grouped the way QA work actually divides up."
+            lede="No percentage bars, just what I use, grouped the way QA work actually divides up."
           />
           <div className="grid grid--3">
             {skillGroups.map((group, i) => (

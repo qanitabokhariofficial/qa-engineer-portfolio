@@ -11,7 +11,7 @@ const engagement = [
   },
   {
     title: 'Plan the coverage',
-    body: 'Test plan, test cases and a priority split — what gates the release (P0) and what can follow behind it.',
+    body: 'Test plan, test cases and a priority split: what gates the release (P0) and what can follow behind it.',
   },
   {
     title: 'Execute and report',
@@ -31,10 +31,10 @@ export default function Services() {
   return (
     <>
       <PageHead
-        index="03 — Services"
+        index="03 / Services"
         eyebrow="Services"
         title="Testing services, shaped around how you ship."
-        lede="Manual, automation, API, performance, security and mobile testing — delivered either as a full QA ownership engagement or as a focused piece of work on a single release."
+        lede="Manual, automation, API, performance, security and mobile testing, delivered either as a full QA ownership engagement or as a focused piece of work on a single release."
       />
 
       <section className="section">
@@ -84,11 +84,11 @@ export default function Services() {
           <SectionHead
             eyebrow="Deliverables"
             title="What you actually receive"
-            lede="Artifacts a team can keep using after the engagement ends — not a verbal hand-off."
+            lede="Artifacts a team can keep using after the engagement ends, not a verbal hand-off."
           />
           <div className="grid grid--3">
             {[
-              { t: 'Test plans & test cases', d: 'Documented in TestRail, Zephyr, Jira or Excel — whichever your team already lives in.' },
+              { t: 'Test plans & test cases', d: 'Documented in TestRail, Zephyr, Jira or Excel, whichever your team already lives in.' },
               { t: 'Automation framework', d: 'Page Object Model suite in Playwright, Selenium, Pytest or Cypress, wired into your CI pipeline.' },
               { t: 'Defect logs', d: 'Reproducible defect reports with evidence, tracked through to retest sign-off.' },
               { t: 'API test suite', d: 'Endpoint coverage runnable locally and in the pipeline, with secrets handled properly.' },
@@ -108,7 +108,7 @@ export default function Services() {
 
       <CTA
         title="Need an extra pair of eyes before the next release?"
-        body="Tell me what you're shipping and where it hurts — I'll tell you honestly whether I'm the right fit."
+        body="Tell me what you're shipping and where it hurts, and I'll tell you honestly whether I'm the right fit."
         primary={{ to: '/contact', label: 'Start a conversation' }}
         secondary={{ to: '/projects', label: 'See the work' }}
       />

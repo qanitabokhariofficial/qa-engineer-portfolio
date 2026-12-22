@@ -56,8 +56,8 @@ export default function Contact() {
       return
     }
     // Frontend-only: compose the message and hand it to the visitor's mail client.
-    const subject = `${form.topic} — enquiry from ${form.name.trim()}`
-    const body = `${form.message.trim()}\n\n—\n${form.name.trim()}\n${form.email.trim()}`
+    const subject = `${form.topic}: enquiry from ${form.name.trim()}`
+    const body = `${form.message.trim()}\n\n--\n${form.name.trim()}\n${form.email.trim()}`
     window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(
       subject,
     )}&body=${encodeURIComponent(body)}`
@@ -67,10 +67,10 @@ export default function Contact() {
   return (
     <>
       <PageHead
-        index="06 — Contact"
+        index="06 / Contact"
         eyebrow="Contact"
         title="Let’s talk about your next release."
-        lede="Open to senior QA, test automation and test architecture roles, and to consulting engagements. The fastest route is email — I reply to everything."
+        lede="Open to senior QA, test automation and test architecture roles, and to consulting engagements. The fastest route is email, and I reply to everything."
       />
 
       <section className="section">
@@ -120,7 +120,7 @@ export default function Contact() {
                   Send an enquiry
                 </h2>
                 <p className="form__note">
-                  This form opens your own email client with the message ready to send — nothing is
+                  This form opens your own email client with the message ready to send. Nothing is
                   stored or sent through a third-party service.
                 </p>
               </div>
@@ -162,12 +162,17 @@ export default function Contact() {
               </div>
 
               <div className="field">
-                <label htmlFor="field-topic">What is it about?</label>
-                <select id="field-topic" value={form.topic} onChange={update('topic')}>
-                  {topics.map((topic) => (
-                    <option key={topic}>{topic}</option>
-                  ))}
-                </select>
+                <span className="field__label" id="label-topic">
+                  What is it about?
+                </span>
+                <Select
+                  id="field-topic"
+                  name="topic"
+                  labelledBy="label-topic"
+                  value={form.topic}
+                  options={topics}
+                  onChange={(topic) => setForm((prev) => ({ ...prev, topic }))}
+                />
               </div>
 
               <div className="field">

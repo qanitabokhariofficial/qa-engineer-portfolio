@@ -6,6 +6,7 @@ import SectionHead from '../components/SectionHead'
 import ProjectCard from '../components/ProjectCard'
 import CTA from '../components/CTA'
 import { ArrowRight, Check, Pin } from '../components/Icons'
+import portrait from '../assets/portrait.png'
 
 const runLines = [
   { name: 'rbac › auditor cannot edit admin records', ms: '412 ms' },
@@ -55,6 +56,12 @@ export default function Home() {
       <section className="hero">
         <div className="hero__bg" />
         <div className="hero__glow" />
+        <div className="hero__glow hero__glow--copper" />
+        <div className="hero__beams" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </div>
         <div className="shell hero__inner">
           <div>
             <Reveal>
@@ -108,14 +115,29 @@ export default function Home() {
       {/* Intro / about teaser */}
       <section className="section">
         <div className="shell split">
-          <Reveal className="sticky-aside">
+          <Reveal className="sticky-aside reveal--left">
             <p className="eyebrow">About</p>
+            <div className="avatar-row">
+              <span className="avatar">
+                <img
+                  src={portrait}
+                  alt={`${profile.name}, ${profile.title}`}
+                  width="460"
+                  height="460"
+                  loading="lazy"
+                />
+              </span>
+              <span>
+                <strong>{profile.name}</strong>
+                <span>{profile.title}</span>
+              </span>
+            </div>
             <p className="quote">
               Six years of manual testing, four building automation frameworks from scratch.
             </p>
           </Reveal>
 
-          <Reveal delay={90}>
+          <Reveal delay={90} className="reveal--right">
             <p className="lede" style={{ marginBottom: 22 }}>
               I’m {profile.firstName}, a Senior Software Quality Engineer working across fintech,
               banking, transportation, internal audit, healthcare and media platforms.
@@ -149,7 +171,7 @@ export default function Home() {
           <SectionHead
             eyebrow="Services"
             title="What I take ownership of"
-            lede="From a first test plan to a regression suite running in your pipeline — each engagement shaped around how your team actually ships."
+            lede="From a first test plan to a regression suite running in your pipeline, each engagement shaped around how your team actually ships."
           />
           <div className="grid grid--3">
             {services.map((service, i) => (
@@ -176,7 +198,7 @@ export default function Home() {
           <SectionHead
             eyebrow="Selected work"
             title="Case studies"
-            lede="Platforms in transportation, aviation compliance, payments and rail transit — each written up with the testing approach, the tooling and the outcome."
+            lede="Platforms in transportation, aviation compliance, payments and rail transit, each written up with the testing approach, the tooling and the outcome."
           />
           <div className="grid grid--2">
             {featured.map((project, i) => (

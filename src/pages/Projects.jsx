@@ -27,10 +27,10 @@ export default function Projects() {
   return (
     <>
       <PageHead
-        index="04 — Projects"
+        index="04 / Projects"
         eyebrow="Projects & case studies"
         title="Seven engagements, written up in full."
-        lede="Each case study follows the same structure — overview, modules, manual and automation coverage, framework architecture, API, performance, security, tooling and results — so you can jump straight to the part that matters to you."
+        lede="Each case study follows the same structure: overview, modules, manual and automation coverage, framework architecture, API, performance, security, tooling and results, so you can jump straight to the part that matters to you."
       >
         <div className="chip-row" style={{ marginTop: 30 }} role="group" aria-label="Filter projects">
           {filters.map((item) => (

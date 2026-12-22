@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useRouter } from './routerContext'
 import Nav from './components/Nav'
+import ScrollProgress from './components/ScrollProgress'
 import Footer from './components/Footer'
 import Home from './pages/Home'
 import About from './pages/About'
@@ -14,12 +15,12 @@ import { profile } from './data/profile'
 import { getProject } from './data/projects'
 
 const titles = {
-  '/': `${profile.name} — ${profile.title}`,
-  '/about': `About — ${profile.name}`,
-  '/services': `Services — ${profile.name}`,
-  '/projects': `Projects & Case Studies — ${profile.name}`,
-  '/skills': `Skills & Technologies — ${profile.name}`,
-  '/contact': `Contact — ${profile.name}`,
+  '/': `${profile.name} | ${profile.title}`,
+  '/about': `About | ${profile.name}`,
+  '/services': `Services | ${profile.name}`,
+  '/projects': `Projects & Case Studies | ${profile.name}`,
+  '/skills': `Skills & Technologies | ${profile.name}`,
+  '/contact': `Contact | ${profile.name}`,
 }
 
 function resolve(path) {
@@ -28,7 +29,7 @@ function resolve(path) {
     const project = getProject(slug)
     return {
       element: <CaseStudy slug={slug} />,
-      title: project ? `${project.name} — ${profile.name}` : `Not found — ${profile.name}`,
+      title: project ? `${project.name} | ${profile.name}` : `Not found | ${profile.name}`,
     }
   }
   switch (path) {
@@ -45,7 +46,7 @@ function resolve(path) {
     case '/contact':
       return { element: <Contact />, title: titles['/contact'] }
     default:
-      return { element: <NotFound />, title: `Not found — ${profile.name}` }
+      return { element: <NotFound />, title: `Not found | ${profile.name}` }
   }
 }
 
@@ -62,6 +63,7 @@ export default function App() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
+      <ScrollProgress />
       <Nav />
       <main id="main">{element}</main>
       <Footer />

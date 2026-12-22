@@ -6,12 +6,13 @@ import SectionHead from '../components/SectionHead'
 import Reveal from '../components/Reveal'
 import CTA from '../components/CTA'
 import { Award, Grad, ArrowRight } from '../components/Icons'
+import portrait from '../assets/portrait.png'
 
 export default function About() {
   return (
     <>
       <PageHead
-        index="02 — About"
+        index="02 / About"
         eyebrow="About me"
         title="The person behind the test plans."
         lede={profile.summary}
@@ -19,8 +20,24 @@ export default function About() {
 
       <section className="section">
         <div className="shell split">
-          <Reveal className="sticky-aside">
-            <p className="eyebrow">How I work</p>
+          <Reveal className="sticky-aside reveal--left">
+            <div className="portrait-frame">
+              <div className="portrait">
+                <img
+                  src={portrait}
+                  alt={`${profile.name}, ${profile.title}`}
+                  width="460"
+                  height="460"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+            <p className="portrait-caption">
+              {profile.name} · {profile.location}
+            </p>
+            <p className="eyebrow" style={{ marginTop: 30 }}>
+              How I work
+            </p>
             <p className="quote">
               A release should be a non-event. Everything surprising happens earlier.
             </p>
@@ -44,7 +61,7 @@ export default function About() {
           <SectionHead
             eyebrow="Professional experience"
             title="Where I’ve done the work"
-            lede="Six years across consulting, product and freelance engagements — from compatibility testing a digital bank to leading QA on three concurrent client platforms."
+            lede="Six years across consulting, product and freelance engagements, from compatibility testing a digital bank to leading QA on three concurrent client platforms."
           />
 
           <div className="timeline">
@@ -137,7 +154,7 @@ export default function About() {
               <div className="chip-row">
                 {languages.map((lang) => (
                   <span className="chip" key={lang.name}>
-                    {lang.name} — {lang.level}
+                    {lang.name}: {lang.level}
                   </span>
                 ))}
               </div>

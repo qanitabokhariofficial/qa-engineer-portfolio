@@ -14,26 +14,27 @@ export const projects = [
     clientUrl: 'https://savoya.com/',
     domain: 'Ground Transportation / Logistics',
     platform: 'Web & Mobile',
-    period: '07/2026 — Present · Dallas, TX',
-    role: 'QA Lead — UAT & Release Readiness',
+    period: '07/2026 - Present · Dallas, TX',
+    role: 'QA Lead: UAT, Mobile Automation & API Automation',
     featured: true,
     blurb:
-      'Global executive ground transportation platform for high-stakes corporate and private travel. Directed UAT across five core modules and tightened the release process.',
+      'Global executive ground transportation platform for high-stakes corporate and private travel. Directed UAT across five core modules, built the NVA mobile automation suite for iOS and Android, and automated the API layer through the legacy-to-rebuild migration.',
     highlights: [
       { value: '120+', label: 'UAT test cases executed' },
+      { value: 'iOS + Android', label: 'NVA app automation coverage' },
       { value: '30%', label: 'Fewer release-blocking defects' },
-      { value: '5', label: 'Core modules covered' },
     ],
-    stack: ['JIRA', 'TestRail', 'Postman'],
+    stack: ['WebdriverIO', 'Appium', 'Mocha', 'WireMock', 'Swagger'],
     sections: {
       overview:
-        'P21-Savoya is a ground transportation platform connecting clients, vendors, chauffeurs and passengers for high-stakes corporate and private travel. I directed testing for the engagement, owning user acceptance testing and the release-readiness process for reservation-management and trip-execution workflows.',
+        'P21-Savoya is a ground transportation platform connecting clients, vendors, chauffeurs and passengers for high-stakes corporate and private travel, delivered as a web platform alongside the NVA mobile app. I directed testing for the engagement across three fronts: user acceptance testing and release readiness for reservation-management and trip-execution workflows, front-end automation of the NVA app on both iOS and Android, and API automation spanning the migration from Savoya legacy to Savoya rebuild.',
       modules: [
         { name: 'Security', detail: 'Authentication and access behaviour across the platform roles.' },
         { name: 'User Management', detail: 'User creation, roles and permissions administration.' },
         { name: 'Company', detail: 'Corporate account configuration and company-level settings.' },
         { name: 'Passenger', detail: 'Passenger records and booking-facing passenger data.' },
         { name: 'TC', detail: 'Trip coordination workflows supporting trip execution.' },
+        { name: 'NVA Mobile App', detail: 'Native booking and trip-execution flows on iOS and Android, covered by the automation suite.' },
       ],
       manual: [
         'Wrote and executed 120+ UAT test cases across the Security, User Management, Company, Passenger and TC modules.',
@@ -41,12 +42,39 @@ export const projects = [
         'Ran structured release-readiness reviews ahead of each release and authored the accompanying release notes.',
         'Managed defect reporting through to retest and sign-off, coordinating with the client team on priorities.',
       ],
+      automation: [
+        'Built front-end automation for the NVA mobile app with WebdriverIO and Appium, using Mocha as the test framework, and ran the same suite against both Android and iOS builds.',
+        'Automated the core booking and trip-execution journeys so each release could be regression-tested on both platforms rather than re-walked by hand.',
+        'Introduced WireMock to stub the backend when the test environment was unavailable, keeping automation runs on schedule by serving controlled responses in place of the live services.',
+        'Used the mocked layer to drive edge-case and failure-path scenarios that are difficult to reproduce against a live environment.',
+      ],
+      architecture: [
+        'WebdriverIO suite organised around reusable page objects and shared Mocha hooks, with a single set of specs driven against Android and iOS through platform-specific Appium capabilities.',
+        'WireMock stub mappings maintained alongside the suite, so the same tests can run against either the live backend or the mocked one by switching configuration rather than editing specs.',
+        'Test data and environment resolution kept in configuration, allowing the suite to follow the platform through the legacy-to-rebuild transition.',
+      ],
       api: [
+        'Automated the API layer directly from the Swagger documentation, building coverage of the endpoints behind the reservation-management and trip-execution workflows.',
+        'Used AI agents to accelerate authoring of the API test coverage, generating and refining request and assertion logic from the Swagger contracts.',
+        'Migrated the API test coverage from Savoya legacy to the Savoya rebuild, re-aligning requests, payloads and assertions against the updated Swagger specification as endpoints changed.',
         'Exploratory and supporting API verification with Postman alongside the UAT cycles.',
       ],
-      tools: ['JIRA', 'TestRail', 'Postman'],
+      tools: [
+        'WebdriverIO',
+        'Appium',
+        'Mocha',
+        'WireMock',
+        'Swagger',
+        'Postman',
+        'Android & iOS devices/emulators',
+        'JIRA',
+        'TestRail',
+      ],
       results: [
         'Reduced release-blocking defects by 30% through structured release-readiness reviews and release notes.',
+        'Delivered an NVA mobile automation suite covering the core booking and trip-execution journeys on both iOS and Android.',
+        'Kept automation running through environment outages by mocking the backend with WireMock, removing the dependency on a live test environment.',
+        'Carried the API automation through the Savoya legacy to Savoya rebuild migration against the updated Swagger specification.',
         'Delivered a documented UAT suite in TestRail covering five modules, reusable for each subsequent release.',
         'Established release notes as a standing deliverable for reservation-management and trip-execution workflows.',
       ],
@@ -54,13 +82,13 @@ export const projects = [
   },
   {
     slug: 'thc-iap',
-    name: 'THC IAP — Internal Audit Portal',
+    name: 'THC IAP: Internal Audit Portal',
     client: 'The Helicopter Company',
     clientUrl: 'https://www.helicopter.com.sa/',
     domain: 'Internal Audit & Compliance',
     platform: 'Web Application',
-    period: '05/2026 — 06/2026 · Riyadh, KSA',
-    role: 'QA Lead — Manual, API Automation & Security Validation',
+    period: '05/2026 - 06/2026 · Riyadh, KSA',
+    role: 'QA Lead: Manual, API Automation & Security Validation',
     featured: true,
     blurb:
       "Role-based internal audit workflow platform for Saudi Arabia's premier commercial helicopter operator. Built an 80+ endpoint Pytest API suite and led an RBAC security audit.",
@@ -115,16 +143,16 @@ export const projects = [
   },
   {
     slug: 'careem-pay',
-    name: 'Careem Pay — Bills & Recharge',
+    name: 'Careem Pay: Bills & Recharge',
     client: 'Careem',
     clientUrl: 'http://www.careem.com/',
     domain: 'Fintech / Payments',
     platform: 'iOS & Android',
-    period: '06/2023 — 05/2026 · Dubai, UAE',
-    role: 'QA Owner — Mobile, Automation & API',
+    period: '06/2023 - 05/2026 · Dubai, UAE',
+    role: 'QA Owner: Mobile, Automation & API',
     featured: true,
     blurb:
-      "End-to-end quality ownership of the Bills & Recharge mini-app inside the Middle East's leading everything app — bill payment, recharge and remittance across iOS and Android.",
+      "End-to-end quality ownership of the Bills & Recharge mini-app inside the Middle East's leading everything app, covering bill payment, recharge and remittance across iOS and Android.",
     highlights: [
       { value: '40%', label: 'Less release regression time' },
       { value: '200+', label: 'Weekly regression test cases' },
@@ -170,7 +198,7 @@ export const projects = [
     clientUrl: 'http://www.chilternrailways.co.uk/',
     domain: 'British Railways / Transit',
     platform: 'Web',
-    period: '06/2022 — 05/2023 · London, UK',
+    period: '06/2022 - 05/2023 · London, UK',
     role: 'QA Automation Engineer',
     featured: true,
     blurb:
@@ -208,8 +236,8 @@ export const projects = [
     client: 'Candor',
     domain: 'Media & Video Editing',
     platform: 'Consumer App',
-    period: '06/2022 — 05/2023',
-    role: 'QA Engineer — Test Planning & Regression',
+    period: '06/2022 - 05/2023',
+    role: 'QA Engineer: Test Planning & Regression',
     blurb:
       'Consumer video-editing application. Owned manual test planning across the core editing feature set and ran the weekly regression cycle.',
     highlights: [
@@ -243,8 +271,8 @@ export const projects = [
     clientUrl: 'https://aeonbank.com.my/',
     domain: 'Banking / Financial Services',
     platform: 'Android',
-    period: '10/2021 — 06/2022 · Kuala Lumpur, MY',
-    role: 'Associate QA Engineer — Compatibility Testing',
+    period: '10/2021 - 06/2022 · Kuala Lumpur, MY',
+    role: 'Associate QA Engineer: Compatibility Testing',
     blurb:
       "Malaysia's first digital Islamic banking platform. Ran compatibility testing across 15+ device and OS combinations ahead of release.",
     highlights: [
@@ -277,11 +305,11 @@ export const projects = [
   {
     slug: 'freelance-saas',
     name: 'Independent QA Engagements',
-    client: 'Upwork — 6 client products',
+    client: 'Upwork: 6 client products',
     clientUrl: 'https://www.upwork.com/freelancers/QanitaBokhariOfficial',
     domain: 'SaaS, Healthcare & Developer Tooling',
     platform: 'Web & API',
-    period: '01/2020 — 09/2021 · Worldwide',
+    period: '01/2020 - 09/2021 · Worldwide',
     role: 'Freelance QA Engineer',
     blurb:
       'Six early-stage SaaS, healthcare and developer-tooling products. Built manual and Playwright automation practices from zero, and cut CI run-times in half.',
@@ -293,7 +321,7 @@ export const projects = [
     stack: ['Playwright', 'TypeScript', 'Pytest', 'GitHub Actions', 'K6'],
     sections: {
       overview:
-        'Across 6 early-stage SaaS, healthcare and developer-tooling products, I built manual and automation QA practices from the ground up — in several cases, the first structured testing those teams had.',
+        'Across 6 early-stage SaaS, healthcare and developer-tooling products, I built manual and automation QA practices from the ground up. In several cases this was the first structured testing those teams had.',
       modules: [
         { name: 'Offline-first architectures', detail: 'Products relying on local persistence and later synchronisation.' },
         { name: 'RBAC architectures', detail: 'Role-based permission models requiring per-role verification.' },
@@ -322,7 +350,7 @@ export const projects = [
         'Reduced manual testing time by 40% per client.',
         'Cut GitHub Actions CI/CD run-times by 50%.',
         'Caught roughly 15 pre-release defects per engagement through API, database and load testing.',
-        'Delivered end-to-end QA artifacts — test plans, defect logs and release-readiness reports — across all 6 engagements.',
+        'Delivered end-to-end QA artifacts (test plans, defect logs and release-readiness reports) across all 6 engagements.',
       ],
     },
   },

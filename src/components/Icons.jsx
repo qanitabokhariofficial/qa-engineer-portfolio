@@ -1,4 +1,4 @@
-// Small inline icon set — no icon library, no network requests.
+// Small inline icon set. No icon library, no network requests.
 
 const base = {
   width: 16,

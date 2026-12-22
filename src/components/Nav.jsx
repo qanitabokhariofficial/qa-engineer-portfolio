@@ -34,7 +34,7 @@ export default function Nav() {
   return (
     <nav className={`nav ${stuck || open ? 'is-stuck' : ''}`} aria-label="Primary">
       <div className="nav__inner">
-        <Link to="/" className="brand" onClick={() => setOpen(false)} aria-label={`${profile.name} — home`}>
+        <Link to="/" className="brand" onClick={() => setOpen(false)} aria-label={`${profile.name}, home`}>
           <span className="brand__mark">{initials}</span>
           <span className="brand__text">
             <strong style={{ fontWeight: 500 }}>{profile.name}</strong>

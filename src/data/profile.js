@@ -1,5 +1,5 @@
 // Single source of truth for all personal / professional content.
-// Every fact here is taken from the provided CV — nothing is invented.
+// Every fact here is taken from the provided CV. Nothing is invented.
 
 export const profile = {
   name: 'Qanita Bokhari',
@@ -18,7 +18,7 @@ export const profile = {
   github: 'https://github.com/QanitaBokhariOfficial',
   upwork: 'https://www.upwork.com/freelancers/QanitaBokhariOfficial',
   tagline:
-    'I architect test automation frameworks from scratch and own quality end-to-end — across fintech, banking, transportation, internal audit, healthcare and media platforms.',
+    'I architect test automation frameworks from scratch and own quality end-to-end across fintech, banking, transportation, internal audit, healthcare and media platforms.',
   summary:
     'Senior Software Quality Engineer with 6+ years of manual testing experience and 4+ years in test automation across Fintech, Banking, Transportation, Internal Audit, Healthcare and Media platforms. Proven expertise in architecting test automation frameworks from scratch using Playwright (TypeScript), Selenium (Java/JS), Pytest and Cypress with the Page Object Model. Strong background in API testing, cloud integrations (GCP), security (OWASP ZAP), CI/CD pipelines and mobile testing (iOS/Android).',
   approach: [
@@ -28,7 +28,7 @@ export const profile = {
     },
     {
       title: 'Frameworks built to last',
-      body: 'Every automation suite I build uses the Page Object Model, clean layering and CI-first execution — so the suite stays readable and maintainable long after the first release.',
+      body: 'Every automation suite I build uses the Page Object Model, clean layering and CI-first execution, so the suite stays readable and maintainable long after the first release.',
     },
     {
       title: 'Evidence over opinion',
@@ -36,7 +36,7 @@ export const profile = {
     },
     {
       title: 'Ownership end to end',
-      body: 'From test planning and execution to defect reporting, retest sign-off and release notes — I take a feature through to the point where it is genuinely done.',
+      body: 'From test planning and execution to defect reporting, retest sign-off and release notes: I take a feature through to the point where it is genuinely done.',
     },
   ],
   stats: [
@@ -67,6 +67,8 @@ export const services = [
       'Ground-up framework architecture using the Page Object Model, built to run in CI from day one.',
     points: [
       'Playwright (TypeScript), Selenium (Java/JS), Cypress, Pytest',
+      'WebdriverIO with Appium and Mocha for iOS and Android apps',
+      'Service mocking with WireMock so runs survive environment outages',
       'Page Object Model and layered framework design',
       'GitHub Actions and Bitbucket Pipelines integration',
       'Regression suite design and maintenance',
@@ -79,6 +81,7 @@ export const services = [
       'Contract, acceptance and regression coverage for REST services, wired into the delivery pipeline.',
     points: [
       'Postman, Swagger, Tavern and Pytest-based suites',
+      'Swagger-driven automation, including AI-assisted authoring and contract migrations',
       'Endpoint coverage across large service surfaces',
       'Secrets handling via GCP Secret Manager',
       'Database validation with PostgreSQL, MongoDB, SQLite',
@@ -113,6 +116,7 @@ export const services = [
       'End-to-end quality for iOS and Android apps, including payment and banking flows.',
     points: [
       'iOS and Android functional and regression testing',
+      'WebdriverIO and Appium automation with Mocha, run on both iOS and Android',
       'SOFY and Maestro mobile automation',
       'Android Studio, Charles, Chucker, Proxyman debugging',
       'Device and OS matrix compatibility coverage',
@@ -126,7 +130,7 @@ export const experience = [
     role: 'Senior Software Quality Engineer',
     company: 'VentureDive',
     companyUrl: 'https://venturedive.com/',
-    period: '10/2025 — Present',
+    period: '10/2025 - Present',
     location: 'Mountain View, CA · Remote',
     industry: 'IT Services and IT Consulting',
     lead:
@@ -146,7 +150,7 @@ export const experience = [
     role: 'Software Quality Engineer',
     company: 'VentureDive',
     companyUrl: 'https://venturedive.com/',
-    period: '06/2023 — 09/2025',
+    period: '06/2023 - 09/2025',
     location: 'Mountain View, CA · Remote',
     industry: 'IT Services and IT Consulting',
     lead:
@@ -164,7 +168,7 @@ export const experience = [
     role: 'QA Automation Engineer',
     company: 'TechOverflow',
     companyUrl: 'http://techoverflow.io/',
-    period: '06/2022 — 05/2023',
+    period: '06/2022 - 05/2023',
     location: 'Lahore, Pakistan · On-site',
     industry: 'Software Development',
     lead:
@@ -182,7 +186,7 @@ export const experience = [
     role: 'Associate QA Automation Engineer',
     company: 'TechOverflow',
     companyUrl: 'http://techoverflow.io/',
-    period: '10/2021 — 06/2022',
+    period: '10/2021 - 06/2022',
     location: 'Lahore, Pakistan · On-site',
     industry: 'Software Development',
     lead:
@@ -199,7 +203,7 @@ export const experience = [
     role: 'Freelance QA Engineer',
     company: 'Upwork',
     companyUrl: 'https://www.upwork.com/freelancers/QanitaBokhariOfficial',
-    period: '01/2020 — 09/2021',
+    period: '01/2020 - 09/2021',
     location: 'Worldwide · Remote',
     industry: 'Software Development',
     lead:
@@ -209,7 +213,7 @@ export const experience = [
       'Executed E2E, smoke and regression testing (100+ test cases per cycle) across offline-first and RBAC architectures.',
       'Optimized GitHub Actions CI/CD pipelines to cut run-times by 50%.',
       'Performed REST API, database (MongoDB, PostgreSQL, SQLite) and K6 load testing to catch roughly 15 pre-release defects per engagement.',
-      'Delivered end-to-end QA artifacts — test plans, defect logs and release-readiness reports — across 6 client engagements.',
+      'Delivered end-to-end QA artifacts (test plans, defect logs and release-readiness reports) across 6 client engagements.',
     ],
     tools: ['Playwright', 'TypeScript', 'Selenium', 'Pytest', 'Postman', 'Swagger', 'MongoDB', 'PostgreSQL', 'SQLite', 'GitHub Actions', 'K6', 'Jira', 'Notion', 'Plane'],
     projects: ['freelance-saas'],
@@ -219,15 +223,15 @@ export const experience = [
 export const skillGroups = [
   {
     title: 'Test Automation',
-    items: ['Selenium', 'Playwright', 'Pytest', 'Cypress', 'Page Object Model', 'BrowserStack', 'WebdriverIO', 'TestCafe', 'Cucumber'],
+    items: ['Selenium', 'Playwright', 'Pytest', 'Cypress', 'WebdriverIO', 'Appium', 'Mocha', 'WireMock', 'Page Object Model', 'BrowserStack', 'TestCafe', 'Cucumber'],
   },
   {
     title: 'API Testing',
-    items: ['Postman', 'Swagger', 'Tavern', 'K6', 'REST API Testing'],
+    items: ['Postman', 'Swagger', 'Tavern', 'K6', 'REST API Testing', 'Swagger-Driven Automation', 'WireMock (Service Mocking)', 'AI-Assisted API Automation'],
   },
   {
     title: 'Manual & Mobile Testing',
-    items: ['Android Studio', 'Chucker (Android)', 'Charles', 'Proxyman', 'Simulator', 'Emulator', 'SOFY', 'Maestro'],
+    items: ['Appium', 'WebdriverIO', 'Android Studio', 'Chucker (Android)', 'Charles', 'Proxyman', 'Simulator', 'Emulator', 'SOFY', 'Maestro'],
   },
   {
     title: 'Cloud & Databases',
@@ -295,20 +299,20 @@ export const education = [
   {
     degree: 'Master of Science in Software Engineering',
     school: 'University of Management and Technology',
-    period: '2021 — 2023',
+    period: '2021 - 2023',
     location: 'Lahore, Pakistan',
   },
   {
     degree: 'Bachelor of Science in Computer Science',
     school: 'University of Central Punjab',
-    period: '2011 — 2015',
+    period: '2011 - 2015',
     location: 'Lahore, Pakistan',
   },
 ]
 
 export const achievements = [
   {
-    title: "First Position in MS — Dean's Merit Award",
+    title: "First Position in MS: Dean's Merit Award",
     issuer: 'University of Management and Technology',
     note: 'Awarded for first position in the MS Software Engineering programme.',
   },
